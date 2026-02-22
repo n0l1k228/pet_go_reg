@@ -1,0 +1,19 @@
+services:
+  db:                # Имя сервиса — это и есть адрес (хост)!
+    image: postgres:18-bookworm
+    environment:
+      # Docker Compose автоматически подставит значение из .env
+      POSTGRES_PASSWORD: "${PASSWORD}"
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    volumes:
+      - ./post/pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    container_name: 
+      app-container
+    depends_on: 
+      - db
+    ports:
+      - "8080:8080"

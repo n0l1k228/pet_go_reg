@@ -1,0 +1,1 @@
+ALTER TABLE coffee_account DROP CONSTRAINT coffee_base_email_unique;
